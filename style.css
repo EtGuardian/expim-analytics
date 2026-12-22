@@ -1,0 +1,296 @@
+@tailwind base;
+@tailwind utilities;
+body {
+  background: #f6f7f3;
+  color: #304442;
+  font:
+    14px/1.55 "Segoe UI",
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+main {
+  max-width: 1180px;
+  margin: auto;
+  padding: 22px;
+}
+header,
+nav,
+button,
+strong,
+footer {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+header {
+  justify-content: space-between;
+  background: #e1f1e9;
+  border-radius: 20px;
+  padding: 15px 20px;
+  flex-wrap: wrap;
+}
+strong {
+  letter-spacing: 3px;
+  font-size: 18px;
+  color: #206451;
+}
+svg.lucide {
+  width: 18px;
+  height: 18px;
+  display: inline;
+}
+button,
+input,
+select {
+  background: white;
+  padding: 9px 12px;
+  border-radius: 11px;
+  min-width: 0;
+}
+button {
+  font-weight: 600;
+  transition: background 0.18s;
+}
+header nav button {
+  background: transparent;
+}
+button:enabled:hover,
+button[aria-pressed="true"] {
+  background: #e4f4ed;
+  color: #185d4d;
+}
+nav button[aria-pressed="true"] {
+  background: white;
+}
+.primary,
+.primary:enabled:hover {
+  background: #246f5e;
+  color: white;
+}
+.primary:hover {
+  opacity: 0.88;
+}
+h1 {
+  font-size: 26px;
+  font-weight: 650;
+  letter-spacing: -0.7px;
+}
+.metrics,
+.pair,
+.entry {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+.pair {
+  grid-template-columns: 1fr 1fr;
+}
+section,
+.modal {
+  background: white;
+  border-radius: 20px;
+  padding: 22px;
+  box-shadow: 0 3px 16px #32483c06;
+  min-width: 0;
+  margin-bottom: 16px;
+}
+.metrics section {
+  color: #546962;
+}
+.metrics section:first-child {
+  background: #e2f3ea;
+}
+h2 {
+  font-size: 28px;
+  font-weight: 600;
+  color: #253c39;
+}
+h3 {
+  font-weight: 650;
+  font-size: 18px;
+  margin-bottom: 14px;
+}
+small,
+footer {
+  color: #596e6b;
+  font-size: 13px;
+}
+i {
+  display: inline-block;
+  width: 11px;
+  height: 11px;
+  border-radius: 4px;
+  margin-right: 9px;
+}
+hr {
+  margin: 12px 0;
+  border-color: #edf0ef;
+}
+.center {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  text-align: center;
+}
+.row,
+.entry {
+  width: 100%;
+  display: block;
+  text-align: left;
+  padding: 11px;
+}
+.row[aria-pressed="true"] {
+  box-shadow: inset 3px 0 #458875;
+}
+.track,
+.track div {
+  height: 6px;
+  border-radius: 6px;
+  background: #66bc9f;
+}
+.track {
+  background: #e9efed;
+  margin-top: 7px;
+}
+aside,
+.result {
+  padding: 14px;
+  background: #fff3df;
+  color: #77511f;
+  border-radius: 14px;
+  margin-top: 12px;
+}
+.result {
+  background: #edf5fb;
+  color: #304442;
+  margin-bottom: 14px;
+}
+input[type="range"] {
+  display: block;
+  width: 100%;
+  accent-color: #358675;
+  padding: 0;
+  margin: 18px 0;
+}
+.entry {
+  display: grid;
+  border-top: 1px solid #eef1ef;
+  border-radius: 0;
+  align-items: center;
+}
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: #152b2744;
+}
+.modal {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: min(430px, 95%);
+  max-height: 95dvh;
+  overflow: auto;
+}
+form label {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  margin: 7px 0;
+}
+form input,
+form select {
+  border: 1px solid #dfe7e2;
+}
+@media (max-width: 900px) {
+  .metrics,
+  .entry {
+    grid-template-columns: 1fr 1fr;
+  }
+  .metrics {
+    row-gap: 0;
+  }
+  .pair {
+    display: block;
+  }
+  nav {
+    order: 3;
+    width: 100%;
+    justify-content: center;
+  }
+}
+@media (max-width: 580px) {
+  main {
+    padding: 9px;
+  }
+  header,
+  section {
+    padding: 13px;
+  }
+  nav button {
+    padding: 8px 5px;
+    font-size: 12px;
+  }
+  nav svg.lucide {
+    display: none;
+  }
+  h2 {
+    font-size: 21px;
+  }
+  .metrics,
+  .entry {
+    gap: 6px;
+  }
+  .metrics section {
+    font-size: 12px;
+    margin-bottom: 5px;
+  }
+  .pair {
+    margin-top: 10px;
+  }
+  .entry {
+    font-size: 13px;
+  }
+  .row {
+    font-size: 13px;
+  }
+  .row small {
+    display: block;
+  }
+}
+.drawer {
+  position: fixed;
+  inset: 0 0 0 auto;
+  width: min(510px, 100%);
+  background: #f6f7f3;
+  padding: 18px;
+  overflow: auto;
+  z-index: 10;
+}
+.drawer h2 {
+  margin-bottom: 15px;
+  font-size: 22px;
+}
+.lots {
+  display: flex;
+  gap: 3px;
+  height: 12px;
+  border-radius: 6px;
+  overflow: hidden;
+  margin: 10px 0;
+}
+footer {
+  flex-wrap: wrap;
+}
+summary {
+  cursor: pointer;
+  list-style: none;
+}
+.row small {
+  display: block;
+  margin-top: 7px;
+}
+.metrics h2 {
+  overflow-wrap: anywhere;
+}

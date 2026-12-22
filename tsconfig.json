@@ -1,0 +1,12 @@
+{
+  "compilerOptions": {
+    "noEmit": true,
+    "skipLibCheck": true,
+    "jsx": "react",
+    "target": "es2022",
+    "moduleResolution": "bundler",
+    "module": "esnext",
+    "types": ["vite/client"]
+  },
+  "include": ["app.tsx"]
+}
